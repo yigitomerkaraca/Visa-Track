@@ -1,0 +1,18 @@
+{
+  "name": "Türkiye Vize Takip",
+  "short_name": "Vize Takip",
+  "description": "Sırp vatandaşları için Türkiye 90/180 gün vize hesaplayıcı uygulaması.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4FAFC",
+  "theme_color": "#00B4D8",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "orientation": "portrait-primary"
+}

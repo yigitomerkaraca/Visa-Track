@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#00B4D8">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <title data-i18n="title">Türkiye Vize Takip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="lang-selector">
+        <button id="darkModeBtn" class="theme-toggle" title="Karanlık / Aydınlık Mod"
+            aria-label="Toggle Dark Mode">🌙</button>
+        <button onclick="changeLang('tr')" class="active" id="btn-tr">TR</button>
+        <button onclick="changeLang('en')" id="btn-en">EN</button>
+        <button onclick="changeLang('sr')" id="btn-sr">SR</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-icon" id="logoIcon">🇹🇷</div>
+            <h1 data-i18n="header_title">Türkiye Vize Takip</h1>
+            <p data-i18n="header_desc">Sırp vatandaşları için 180 günlük periyotta 90 gün kalış hakkı hesaplayıcı.</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card spent">
+                <div class="card-icon">⏳</div>
+                <h3 data-i18n="days_spent">Geçirilen Gün</h3>
+                <p class="number spent-number" id="spentCount">0</p>
+                <small data-i18n="in_last_180">son 180 gün içinde</small>
+            </div>
+            <div class="card remaining">
+                <div class="card-icon">✅</div>
+                <h3 data-i18n="days_remaining">Kalan Hak</h3>
+                <p class="number remain-number" id="remainCount">90</p>
+                <small data-i18n="out_of_90">90 gün üzerinden</small>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-text" id="progressText">0 / 90 Gün</p>
+
+        <!-- 180 Days Ago Info Box -->
+        <div class="period-start-box">
+            <span class="period-icon">📅</span>
+            <span data-i18n="period_start_text">180 Günlük Periyodun Başlangıcı:</span>
+            <strong id="periodStartDate">-</strong>
+        </div>
+
+        <!-- Calendar Component -->
+        <div class="calendar-wrapper">
+            <div class="calendar-header">
+                <button class="cal-btn" id="prevMonthBtn">&lt;</button>
+                <h3 id="currentMonthYear"></h3>
+                <button class="cal-btn" id="nextMonthBtn">&gt;</button>
+            </div>
+            <div class="calendar-days-header" id="calDaysHeader">
+                <!-- Days of week will be injected here -->
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Calendar cells will be injected here -->
+            </div>
+        </div>
+
+        <div class="prediction-box" id="predictionBox" style="display: none;">
+            <div class="prediction-icon">🔮</div>
+            <div class="prediction-content">
+                <span data-i18n="predict_text">Bugün girip hiç çıkmazsanız, son kalış tarihiniz:</span>
+                <strong class="prediction-date danger-text" id="predictionDate">-</strong>
+            </div>
+        </div>
+
+        <button class="btn-primary btn-large" id="openModalBtn">
+            <span class="btn-icon">+</span> <span data-i18n="add_record_btn">Giriş-Çıkış Kaydı Ekle</span>
+        </button>
+
+        <section class="records-section">
+            <h2 data-i18n="past_records">Geçmiş Kayıtlar</h2>
+            <div class="records-list" id="recordsList">
+                <!-- Records will be injected here -->
+            </div>
+            <div class="empty-state" id="emptyState" data-i18n="no_records">Henüz kayıt bulunmamaktadır.</div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 data-i18n="modal_title">Yeni Kayıt Ekle</h2>
+                <button class="modal-close" id="closeIconBtn">&times;</button>
+            </div>
+            <form id="recordForm">
+                <div class="form-group">
+                    <label for="entryDate" data-i18n="entry_date">Giriş Tarihi</label>
+                    <input type="date" id="entryDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="exitDate" data-i18n="exit_date">Çıkış Tarihi</label>
+                    <input type="date" id="exitDate" required>
+                </div>
+                <div class="error-msg" id="errorMsg" data-i18n="error_date">Çıkış tarihi giriş tarihinden önce olamaz!
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="closeModalBtn" data-i18n="cancel">İptal</button>
+                    <button type="submit" class="btn-primary" data-i18n="save">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
